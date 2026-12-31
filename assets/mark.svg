@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 286 428" fill="#c35516">
-  <circle cx="143" cy="29" r="28"/>
-  <path id="ridge" d="M7 293 126 195Q143 181 160 195L279 293A20 20 0 0 1 253 324L151 241Q143 234 135 241L33 324A20 20 0 0 1 7 293Z"/>
-  <path d="M38 171 126 99Q143 85 160 99L248 171A20 20 0 0 1 222 202L151 144Q143 137 135 144L64 202A20 20 0 0 1 38 171Z"/>
-  <use href="#ridge" y="98"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="440 185 368 480" width="368" height="480" role="img" aria-labelledby="logo-title"><title id="logo-title">Tribe Run Club — ascension icon</title><desc>Editable paths: ascension chevrons, mountain contours, rope with figure-eight-inspired knots and outlined type.</desc><g id="ascension-mark" inkscape:label="Ascension mark" fill="#B95E16" stroke="#B95E16"><circle id="sun" cx="624" cy="243" r="27" stroke="none"/><g fill="none" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"><path id="chevron-1" d="M533 400 L624 328 L715 400"/><path id="chevron-2" d="M503 521 L624 425 L745 521"/><path id="chevron-3" d="M505 617 L624 522 L743 617"/></g></g></svg>
