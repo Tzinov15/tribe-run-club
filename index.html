@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#fff0d9">
   <meta name="description" content="part run club | part accountability group. A tight knit brother and sisterhood to form deep community, deep support, and the necessary human kindling to get out of your own way.">
   <link rel="alternate" type="text/calendar" href="tribe-run-club.ics" title="Tribe Run Club">
+  <link rel="alternate" type="text/calendar" href="cold-plunge.ics" title="Cold Plunge">
   <title>Tribe Run Club</title>
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" href="assets/anton.woff2" as="font" type="font/woff2" crossorigin>
@@ -25,12 +26,20 @@
   <header>
     <div class="wrap bar">
       <a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="29" height="44">Tribe Run Club</a>
-      <nav>
+      <a class="quick-date" href="#dates"><svg aria-hidden="true"><use href="#calendar"/></svg>Sunday Run Dates</a>
+      <button type="button" class="menu-button" aria-label="Menu" aria-controls="sections" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/><path d="M4 4l16 16M20 4 4 20"/></svg>
+      </button>
+      <nav id="sections">
+        <a href="#why">Why we made this?</a>
         <a href="#club">What is it?</a>
         <a href="#mottos">Mottos</a>
+        <a href="#how">How it works?</a>
         <a href="#dates"><svg aria-hidden="true"><use href="#calendar"/></svg>Sunday Run Dates</a>
+        <a href="#cold-plunge"><svg aria-hidden="true"><use href="#calendar"/></svg>Cold Plunge</a>
       </nav>
     </div>
+    <div class="reading-progress" aria-hidden="true"></div>
   </header>
   <main>
     <section class="hero">
@@ -50,6 +59,25 @@
         </div>
       </div>
     </section>
+    <section class="wrap letter" id="why">
+      <h2>Why we made this?</h2>
+      <p>Tribe Run Club is a result of one of those simple yet profound truths that hit Jon and I recently on a trail run. We feel better after we run together. A lot better.</p>
+      <p>We feel motivated, inspired, encouraged, lit up, ready to take on the world. We get out of our ruts, both physical and mental. We feel lighter as we share the shit that was weighing us down.</p>
+      <p>Over the years, as we brought on more people to our sunday runs, the effects were magnified. Community started getting built. Stories were getting shared. Deep stories. We got to know people better over the course of a 3 hour run than people we've probably known for 20 years.</p>
+      <p>We watched people transcend what they thought they could do. We watched people run their first races. We watched people PR. We watched people become the best versions of themselves on these runs, and then saw that momentum continue.</p>
+      <p>Tribe is a commitment to doing more of that. That's about it</p>
+    </section>
+    <div id="prints" class="prints">
+      <a href="assets/prints/cliff.webp" aria-haspopup="dialog">
+        <img src="assets/prints/cliff-small.webp" width="1086" height="1448" loading="lazy" decoding="async" alt="Tribe Run Club · 1 / 12">
+      </a>
+      <a href="assets/prints/overlook.webp" aria-haspopup="dialog">
+        <img src="assets/prints/overlook-small.webp" width="1448" height="1086" loading="lazy" decoding="async" alt="Tribe Run Club · 2 / 12">
+      </a>
+      <a href="assets/prints/stone-steps.webp" aria-haspopup="dialog">
+        <img src="assets/prints/stone-steps-small.webp" width="1086" height="1448" loading="lazy" decoding="async" alt="Tribe Run Club · 3 / 12">
+      </a>
+    </div>
     <section id="club" class="wrap description">
       <div>
         <h2 class="print">What is it?</h2>
@@ -70,7 +98,7 @@
         </li>
         <li>
           <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 26q4-4 9 0t9 0 9 0 8 0M3 33q4-4 9 0t9 0 9 0 8 0M20 3v18M12 7l16 10M12 17l16-10M17 5l3 3 3-3m-6 14 3-3 3 3m-11-8 4-1-1-4m10 0-1 4 4 1"/></svg>
-          Non-negotiable initiation cold plunge in nature once a month
+          Non-negotiable initiation cold plunge in nature
         </li>
         <li>
           <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 34h34L21 17l-6 8-4-2-8 11Zm18-17V3l14 4-14 5M18 22l4 3 3-3M8 9v7m-4-3h8"/></svg>
@@ -78,17 +106,6 @@
         </li>
       </ul>
     </section>
-    <div id="prints" class="prints">
-      <a href="assets/prints/cliff.webp" aria-haspopup="dialog">
-        <img src="assets/prints/cliff-small.webp" width="1086" height="1448" loading="lazy" decoding="async" alt="Tribe Run Club · 1 / 12">
-      </a>
-      <a href="assets/prints/overlook.webp" aria-haspopup="dialog">
-        <img src="assets/prints/overlook-small.webp" width="1448" height="1086" loading="lazy" decoding="async" alt="Tribe Run Club · 2 / 12">
-      </a>
-      <a href="assets/prints/stone-steps.webp" aria-haspopup="dialog">
-        <img src="assets/prints/stone-steps-small.webp" width="1086" height="1448" loading="lazy" decoding="async" alt="Tribe Run Club · 3 / 12">
-      </a>
-    </div>
     <section id="mottos">
       <div class="wrap">
         <h2>Mottos</h2>
@@ -99,6 +116,41 @@
         </div>
       </div>
     </section>
+    <div class="prints" id="trails">
+      <a href="assets/prints/morning-mist.webp" aria-haspopup="dialog">
+        <img src="assets/prints/morning-mist-small.webp" width="1086" height="1448" loading="lazy" decoding="async" alt="Tribe Run Club · 4 / 12">
+      </a>
+      <a href="assets/prints/meadow.webp" aria-haspopup="dialog">
+        <img src="assets/prints/meadow-small.webp" width="1672" height="941" loading="lazy" decoding="async" alt="Tribe Run Club · 5 / 12">
+      </a>
+      <a href="assets/prints/pines.webp" aria-haspopup="dialog">
+        <img src="assets/prints/pines-small.webp" width="1448" height="1086" loading="lazy" decoding="async" alt="Tribe Run Club · 6 / 12">
+      </a>
+    </div>
+    <section id="how" class="wrap steps">
+      <h2 class="print">How it works?</h2>
+      <div>
+        <ol>
+          <li><span>Step 1:</span> <div><strong>You commit.</strong> 2 months at a time. You're either in or you're out. A community is built on showing up. Commit to challenging yourself, challenging others, and showing up as your most true self.</div></li>
+          <li><span>Step 2:</span> <div>You add the two calendars - <a href="#dates">run days</a>, <a href="#cold-plunge">cold plunge days</a>.</div></li>
+          <li><span>Step 3:</span> <div>You come run on Sundays, or you share a Strava of your run from that weekend.</div></li>
+          <li><span>Step 4:</span> <div>You pick 3-5 goals / habits you will strive for for the next 2 months.</div></li>
+          <li><span>Step 5:</span> <div>You join the weekly check-in calls to share how your goals are moving</div></li>
+        </ol>
+        <p>That's it.</p>
+      </div>
+    </section>
+    <div class="prints" id="canyon">
+      <a href="assets/prints/canyon.webp" aria-haspopup="dialog">
+        <img src="assets/prints/canyon-small.webp" width="1448" height="1086" loading="lazy" decoding="async" alt="Tribe Run Club · 7 / 12">
+      </a>
+      <a href="assets/prints/foothills.webp" aria-haspopup="dialog">
+        <img src="assets/prints/foothills-small.webp" width="1448" height="1086" loading="lazy" decoding="async" alt="Tribe Run Club · 8 / 12">
+      </a>
+      <a href="assets/prints/ascent.webp" aria-haspopup="dialog">
+        <img src="assets/prints/ascent-small.webp" width="992" height="1586" loading="lazy" decoding="async" alt="Tribe Run Club · 9 / 12">
+      </a>
+    </div>
     <section id="dates" class="wrap">
       <div class="dates-heading">
         <div>
@@ -200,28 +252,6 @@
         </section>
       </div>
     </section>
-    <div class="prints" id="trails">
-      <a href="assets/prints/morning-mist.webp" aria-haspopup="dialog">
-        <img src="assets/prints/morning-mist-small.webp" width="1086" height="1448" loading="lazy" decoding="async" alt="Tribe Run Club · 4 / 12">
-      </a>
-      <a href="assets/prints/meadow.webp" aria-haspopup="dialog">
-        <img src="assets/prints/meadow-small.webp" width="1672" height="941" loading="lazy" decoding="async" alt="Tribe Run Club · 5 / 12">
-      </a>
-      <a href="assets/prints/pines.webp" aria-haspopup="dialog">
-        <img src="assets/prints/pines-small.webp" width="1448" height="1086" loading="lazy" decoding="async" alt="Tribe Run Club · 6 / 12">
-      </a>
-    </div>
-    <div class="prints" id="canyon">
-      <a href="assets/prints/canyon.webp" aria-haspopup="dialog">
-        <img src="assets/prints/canyon-small.webp" width="1448" height="1086" loading="lazy" decoding="async" alt="Tribe Run Club · 7 / 12">
-      </a>
-      <a href="assets/prints/foothills.webp" aria-haspopup="dialog">
-        <img src="assets/prints/foothills-small.webp" width="1448" height="1086" loading="lazy" decoding="async" alt="Tribe Run Club · 8 / 12">
-      </a>
-      <a href="assets/prints/ascent.webp" aria-haspopup="dialog">
-        <img src="assets/prints/ascent-small.webp" width="992" height="1586" loading="lazy" decoding="async" alt="Tribe Run Club · 9 / 12">
-      </a>
-    </div>
     <div class="prints" id="ridges">
       <a href="assets/prints/passage.webp" aria-haspopup="dialog">
         <img src="assets/prints/passage-small.webp" width="940" height="1674" loading="lazy" decoding="async" alt="Tribe Run Club · 10 / 12">
@@ -233,6 +263,46 @@
         <img src="assets/prints/ridgeline-small.webp" width="1672" height="941" loading="lazy" decoding="async" alt="Tribe Run Club · 12 / 12">
       </a>
     </div>
+    <section id="cold-plunge" class="wrap">
+      <div class="dates-heading">
+        <h2 class="print">Cold Plunge</h2>
+        <a class="cta subscribe" href="https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Ftzinov15.github.io%2Ftribe-run-club%2Fcold-plunge.ics" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true"><use href="#add"/></svg>add all to Google Calendar
+        </a>
+      </div>
+      <div class="months">
+        <section>
+          <h3>January</h3>
+          <a href="cold-plunge/2027-01-02.ics" download><time datetime="2027-01-02">01/02/2027</time><svg aria-hidden="true"><use href="#add"/></svg></a>
+          <a href="cold-plunge/2027-01-09.ics" download><time datetime="2027-01-09">01/09/2027</time><svg aria-hidden="true"><use href="#add"/></svg></a>
+        </section>
+        <section>
+          <h3>March</h3>
+          <a href="cold-plunge/2027-03-06.ics" download><time datetime="2027-03-06">03/06/2027</time><svg aria-hidden="true"><use href="#add"/></svg></a>
+          <a href="cold-plunge/2027-03-13.ics" download><time datetime="2027-03-13">03/13/2027</time><svg aria-hidden="true"><use href="#add"/></svg></a>
+        </section>
+        <section>
+          <h3>May</h3>
+          <a href="cold-plunge/2027-05-01.ics" download><time datetime="2027-05-01">05/01/2027</time><svg aria-hidden="true"><use href="#add"/></svg></a>
+          <a href="cold-plunge/2027-05-08.ics" download><time datetime="2027-05-08">05/08/2027</time><svg aria-hidden="true"><use href="#add"/></svg></a>
+        </section>
+        <section>
+          <h3>July</h3>
+          <a href="cold-plunge/2027-07-03.ics" download><time datetime="2027-07-03">07/03/2027</time><svg aria-hidden="true"><use href="#add"/></svg></a>
+          <a href="cold-plunge/2027-07-10.ics" download><time datetime="2027-07-10">07/10/2027</time><svg aria-hidden="true"><use href="#add"/></svg></a>
+        </section>
+        <section>
+          <h3>September</h3>
+          <a href="cold-plunge/2027-09-04.ics" download><time datetime="2027-09-04">09/04/2027</time><svg aria-hidden="true"><use href="#add"/></svg></a>
+          <a href="cold-plunge/2027-09-11.ics" download><time datetime="2027-09-11">09/11/2027</time><svg aria-hidden="true"><use href="#add"/></svg></a>
+        </section>
+        <section>
+          <h3>November</h3>
+          <a href="cold-plunge/2027-11-06.ics" download><time datetime="2027-11-06">11/06/2027</time><svg aria-hidden="true"><use href="#add"/></svg></a>
+          <a href="cold-plunge/2027-11-13.ics" download><time datetime="2027-11-13">11/13/2027</time><svg aria-hidden="true"><use href="#add"/></svg></a>
+        </section>
+      </div>
+    </section>
   </main>
   <footer>
     <a href="#top"><img src="assets/tribe.webp" alt="Tribe Run Club" width="1254" height="1254" loading="lazy"></a>
@@ -245,6 +315,7 @@
     <button class="next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></button>
     <output aria-live="polite"></output>
   </dialog>
+  <script src="menu.js"></script>
   <script src="prints.js"></script>
 </body>
 </html>
