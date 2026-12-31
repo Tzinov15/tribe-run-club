@@ -8,7 +8,7 @@
   <title>Tribe Run Club</title>
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" href="assets/anton.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/trail.webp" as="image">
+  <link rel="preload" href="assets/cover.webp" as="image" media="(min-width: 651px)">
   <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
@@ -33,7 +33,10 @@
   </header>
   <main>
     <section class="hero">
-      <img class="trail" src="assets/trail.webp" width="1902" height="827" alt="" fetchpriority="high">
+      <picture>
+        <source media="(max-width: 650px)" srcset="assets/prints/ridgeline.webp" width="1672" height="941">
+        <img class="trail" src="assets/cover.webp" width="1900" height="828" alt="" fetchpriority="high">
+      </picture>
       <div class="wrap">
         <div class="lockup">
           <h1 aria-label="Tribe Run Club">
@@ -76,13 +79,13 @@
     </section>
     <div id="prints" class="prints">
       <a href="assets/prints/cliff.webp" aria-haspopup="dialog">
-        <img src="assets/prints/cliff-small.webp" width="1086" height="1448" loading="lazy" decoding="async" alt="Tribe Run Club · 1 / 6">
+        <img src="assets/prints/cliff-small.webp" width="1086" height="1448" loading="lazy" decoding="async" alt="Tribe Run Club · 1 / 12">
       </a>
       <a href="assets/prints/overlook.webp" aria-haspopup="dialog">
-        <img src="assets/prints/overlook-small.webp" width="1448" height="1086" loading="lazy" decoding="async" alt="Tribe Run Club · 2 / 6">
+        <img src="assets/prints/overlook-small.webp" width="1448" height="1086" loading="lazy" decoding="async" alt="Tribe Run Club · 2 / 12">
       </a>
       <a href="assets/prints/stone-steps.webp" aria-haspopup="dialog">
-        <img src="assets/prints/stone-steps-small.webp" width="1086" height="1448" loading="lazy" decoding="async" alt="Tribe Run Club · 3 / 6">
+        <img src="assets/prints/stone-steps-small.webp" width="1086" height="1448" loading="lazy" decoding="async" alt="Tribe Run Club · 3 / 12">
       </a>
     </div>
     <section id="mottos">
@@ -188,15 +191,37 @@
         </section>
       </div>
     </section>
-    <div id="trails" class="prints">
+    <div class="prints" id="trails">
+      <a href="assets/prints/morning-mist.webp" aria-haspopup="dialog">
+        <img src="assets/prints/morning-mist-small.webp" width="1086" height="1448" loading="lazy" decoding="async" alt="Tribe Run Club · 4 / 12">
+      </a>
       <a href="assets/prints/meadow.webp" aria-haspopup="dialog">
-        <img src="assets/prints/meadow-small.webp" width="1672" height="941" loading="lazy" decoding="async" alt="Tribe Run Club · 4 / 6">
+        <img src="assets/prints/meadow-small.webp" width="1672" height="941" loading="lazy" decoding="async" alt="Tribe Run Club · 5 / 12">
       </a>
       <a href="assets/prints/pines.webp" aria-haspopup="dialog">
-        <img src="assets/prints/pines-small.webp" width="1448" height="1086" loading="lazy" decoding="async" alt="Tribe Run Club · 5 / 6">
+        <img src="assets/prints/pines-small.webp" width="1448" height="1086" loading="lazy" decoding="async" alt="Tribe Run Club · 6 / 12">
+      </a>
+    </div>
+    <div class="prints" id="canyon">
+      <a href="assets/prints/canyon.webp" aria-haspopup="dialog">
+        <img src="assets/prints/canyon-small.webp" width="1448" height="1086" loading="lazy" decoding="async" alt="Tribe Run Club · 7 / 12">
+      </a>
+      <a href="assets/prints/foothills.webp" aria-haspopup="dialog">
+        <img src="assets/prints/foothills-small.webp" width="1448" height="1086" loading="lazy" decoding="async" alt="Tribe Run Club · 8 / 12">
+      </a>
+      <a href="assets/prints/ascent.webp" aria-haspopup="dialog">
+        <img src="assets/prints/ascent-small.webp" width="992" height="1586" loading="lazy" decoding="async" alt="Tribe Run Club · 9 / 12">
+      </a>
+    </div>
+    <div class="prints" id="ridges">
+      <a href="assets/prints/passage.webp" aria-haspopup="dialog">
+        <img src="assets/prints/passage-small.webp" width="940" height="1674" loading="lazy" decoding="async" alt="Tribe Run Club · 10 / 12">
+      </a>
+      <a href="assets/prints/alpenglow.webp" aria-haspopup="dialog">
+        <img src="assets/prints/alpenglow-small.webp" width="1448" height="1086" loading="lazy" decoding="async" alt="Tribe Run Club · 11 / 12">
       </a>
       <a href="assets/prints/ridgeline.webp" aria-haspopup="dialog">
-        <img src="assets/prints/ridgeline-small.webp" width="1672" height="941" loading="lazy" decoding="async" alt="Tribe Run Club · 6 / 6">
+        <img src="assets/prints/ridgeline-small.webp" width="1672" height="941" loading="lazy" decoding="async" alt="Tribe Run Club · 12 / 12">
       </a>
     </div>
   </main>
