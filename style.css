@@ -65,7 +65,7 @@ nav a[aria-current] { color: #a83a09 }
 .brand { gap: 14px; font: 400 clamp(22px,1.85vw,34px)/1 Anton, Impact, sans-serif; letter-spacing: .055em }
 .brand img { height: 1.9em; width: auto; margin-inline: -.12em }
 nav { gap: clamp(14px,1.45vw,28px); font-size: clamp(12px,.87vw,16px); font-weight: 850; letter-spacing: .055em }
-nav a { gap: .65em; min-height: 44px; transition: color .18s }
+nav a { white-space: nowrap; gap: .65em; min-height: 44px; transition: color .18s }
 nav svg { color: var(--rust) }
 nav a:hover { color: #a83a09 }
 .hero { position: relative; background: #ffe8ca; isolation: isolate; overflow: hidden }
@@ -109,7 +109,7 @@ h1 text + text { fill: var(--rust) }
 @media (max-width: 740px) {
   .dates-heading { align-items: flex-start; flex-direction: column }
 }
-.description, .steps, .letter, #dates, #cold-plunge { padding-block: clamp(66px,6.2vw,124px) }
+.description, .steps, .letter, #dates, #cold-plunge, #weekly-calls { padding-block: clamp(66px,6.2vw,124px) }
 .description { display: grid; grid-template-columns: 45% 47%; gap: 8% }
 h2 { font: 400 clamp(52px,5vw,96px)/1.12 Anton, Impact, sans-serif; letter-spacing: .004em; padding-block: .05em }
 :is(.description,.steps,.letter) h2::after { content: ""; display: block; width: 1.18em; height: .084em; margin-top: .36em; background: var(--rust); transform: rotate(-1.7deg); clip-path: polygon(0 20%,94% 0,100% 65%,2% 100%) }
@@ -123,6 +123,7 @@ li:first-child { padding-top: .15em }
 li:last-child { padding-bottom: 0 }
 li svg { width: 2em; height: 2em; color: var(--rust); stroke-width: 2.25 }
 
+#weekly-calls { border-top: 1px solid var(--line) }
 .months { display: grid; grid-template-columns: repeat(4,1fr); gap: 46px 4.4%; margin-top: clamp(42px,4vw,80px) }
 h3 { font-size: clamp(17px,1.35vw,26px); font-weight: 900; letter-spacing: .05em; padding-bottom: .4em; border-bottom: 2px solid }
 .months a { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); font-size: clamp(16px,1.28vw,22px); font-variant-numeric: tabular-nums; padding: .62em 0; min-height: 46px }
@@ -147,7 +148,7 @@ footer > a:first-child { padding-block: clamp(30px, 3vw, 60px) }
   .tagline { font-size: min(1em,4.45vw) }
   ul { margin-top: 32px }
   .months { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px 6% }
-  #dates, #cold-plunge, .steps, .letter { padding-block: 44px }
+  #dates, #cold-plunge, #weekly-calls, .steps, .letter { padding-block: 44px }
   h2 { font-size: clamp(37px,9.9vw,54px) }
   .up { right: 5%; padding: 10px }
 }
@@ -174,72 +175,18 @@ footer > a:first-child { padding-block: clamp(30px, 3vw, 60px) }
   gap: clamp(4px, .45vw, 10px);
 }
 #prints { grid-template-columns: 36fr 64fr; grid-template-rows: 36vw }
-#prints a:first-child img { object-position: center 42% }
+#prints .art-frame:first-child img { object-position: center 42% }
 #trails { grid-template-columns: 27fr 64fr 48fr }
 #canyon { grid-template-columns: 32fr 32fr 15fr }
 #ridges { grid-template-columns: 81fr 192fr 256fr }
-.prints a { position: relative; display: block; min-width: 0; overflow: hidden; cursor: zoom-in; background: #efbb80 }
-.prints a:focus-visible { outline-offset: -6px; outline-color: var(--paper) }
+.art-frame { position: relative; display: block; min-width: 0; overflow: hidden; background: #efbb80 }
 .prints img { display: block; width: 100%; height: 100%; object-fit: cover }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .prints img { transition: scale .55s cubic-bezier(.2,.7,.3,1), opacity .65s ease-in-out }
-  .prints a:hover img { scale: 1.04 }
-}
-html:has(#viewer[open]) { overflow: hidden }
-#viewer {
-  position: fixed;
-  inset: 0;
-  padding: 0;
-  margin: 0;
-  border: 0;
-  width: 100%;
-  max-width: none;
-  height: 100%;
-  height: 100dvh;
-  max-height: none;
-  background: transparent;
-  color: var(--paper);
-}
-#viewer::backdrop { background: rgba(28,14,7,.97) }
-#viewer[open] { display: grid; grid-template: minmax(0,1fr) / minmax(0,1fr); place-items: center }
-#viewer .stage {
-  position: relative;
-  width: min(var(--width), calc(100% - 164px), calc((100dvh - 114px) * var(--ratio)));
-  aspect-ratio: var(--ratio);
-  overflow: hidden;
-  touch-action: pinch-zoom pan-y;
-}
-#viewer .stage img { display: block; width: 100%; height: 100%; object-fit: cover }
-#viewer button:not(.art-switch) {
-  appearance: none;
-  display: grid;
-  place-items: center;
-  position: absolute;
-  background: transparent;
-  border: 1px solid #fff1dc70;
-  color: inherit;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  cursor: pointer;
-}
-#viewer button:not(.art-switch):is(:hover,:focus-visible) { background: var(--paper); color: var(--ink) }
-#viewer button:not(.art-switch) svg { width: 23px; height: 23px; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; fill: none }
-#viewer .dismiss { right: 16px; top: 16px }
-.previous { left: 16px }
-.next { right: 16px }
-.previous svg { transform: rotate(90deg) }
-.next svg { transform: rotate(-90deg) }
-#viewer output { position: absolute; bottom: 16px; font-size: 15px; font-weight: 750; letter-spacing: .1em }
 @media (max-width: 700px) {
   #prints { grid-template-rows: 46vw }
   #trails, #ridges, #canyon { grid-template-columns: 46fr 54fr; grid-template-rows: repeat(2,36vw) }
-  #trails a:first-child, #ridges a:first-child { grid-row: 1 / 3 }
+  #trails .art-frame:first-child, #ridges .art-frame:first-child { grid-row: 1 / 3 }
   #canyon { grid-template-columns: 54fr 46fr; grid-template-rows: repeat(2,38vw) }
-  #canyon a:last-child { grid-area: 1 / 2 / 3 / 3 }
-  #viewer .stage { width: min(100%, calc((100dvh - 160px) * var(--ratio))) }
-  .previous, .next { bottom: max(16px,env(safe-area-inset-bottom)) }
-  #viewer output { bottom: calc(max(16px,env(safe-area-inset-bottom)) + 12px) }
+  #canyon .art-frame:last-child { grid-area: 1 / 2 / 3 / 3 }
 }
 
 .letter { display: grid; grid-template-columns: 50% 44%; gap: 6%; align-items: center }
@@ -302,7 +249,7 @@ html:has(#viewer[open]) { overflow: hidden }
   .menu-button { margin-left: 6px }
   .subscribe.cta { justify-content: center; width: 100%; line-height: 1.2 }
   .prints img { transform: translateY(var(--drift, 0px)) scale(1.15) }
-  .prints a { min-height: 0 }
+  .art-frame { min-height: 0 }
   .months a { min-height: 48px }
 }
 @media (max-width: 410px) {
@@ -321,7 +268,7 @@ html:has(#viewer[open]) { overflow: hidden }
   .prints img { transform: none }
 }
 
-/* Both layers share the same frame, zoom, and parallax offset. */
+/* Both layers share a single frame and parallax offset. */
 .photo-layer {
   position: absolute;
   inset: 0;
@@ -391,8 +338,6 @@ html.photos .photo-layer.ready { opacity: 1 }
 .art-switch[aria-checked="false"] svg:first-child,
 .art-switch[aria-checked="true"] svg:last-child { color: var(--paper) }
 .art-switch:focus-visible { outline: 3px solid var(--rust); outline-offset: 3px }
-#viewer .art-switch { position: absolute; left: 16px; top: 16px; z-index: 1 }
-#viewer .dismiss { z-index: 1 }
 @media (max-width: 1100px) {
   header .art-switch { margin-left: 20px }
   .menu-button { order: 2 }
@@ -408,4 +353,29 @@ html.photos .photo-layer.ready { opacity: 1 }
 @media (min-width: 1101px) and (max-width: 1250px) {
   .bar { width: 94% }
   nav { gap: 14px; letter-spacing: .03em }
+}
+
+
+/* Use a smaller switch over the artwork with a full-height tap target. */
+main .art-switch {
+  position: absolute;
+  top: clamp(10px, 1.1vw, 20px);
+  right: clamp(10px, 1.1vw, 20px);
+  width: 70px;
+  height: 34px;
+  box-shadow: 0 1px 5px #28130444;
+}
+main .art-switch::after { content: ""; position: absolute; inset: -5px 0 }
+main .art-switch::before { left: 2px; width: 30px; height: 28px }
+main .art-switch[aria-checked="true"]::before { transform: translateX(34px) }
+main .art-switch svg { width: 17px; height: 17px }
+@media (max-width: 700px) {
+  .art-frame .art-switch { top: 7px; right: 7px; width: 58px; height: 30px }
+  .art-frame .art-switch::before { width: 24px; height: 24px }
+  .art-frame .art-switch[aria-checked="true"]::before { transform: translateX(28px) }
+  .art-frame .art-switch::after { inset: -7px 0 }
+  .art-frame .art-switch svg { width: 15px; height: 15px }
+}
+@media (max-width: 650px) {
+  .hero .art-switch { top: auto; bottom: calc(68vw - 50px) }
 }
