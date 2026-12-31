@@ -74,6 +74,17 @@
         </li>
       </ul>
     </section>
+    <div id="prints" class="prints">
+      <a href="assets/prints/cliff.webp" aria-haspopup="dialog">
+        <img src="assets/prints/cliff-small.webp" width="1086" height="1448" loading="lazy" decoding="async" alt="Tribe Run Club · 1 / 6">
+      </a>
+      <a href="assets/prints/overlook.webp" aria-haspopup="dialog">
+        <img src="assets/prints/overlook-small.webp" width="1448" height="1086" loading="lazy" decoding="async" alt="Tribe Run Club · 2 / 6">
+      </a>
+      <a href="assets/prints/stone-steps.webp" aria-haspopup="dialog">
+        <img src="assets/prints/stone-steps-small.webp" width="1086" height="1448" loading="lazy" decoding="async" alt="Tribe Run Club · 3 / 6">
+      </a>
+    </div>
     <section id="mottos">
       <div class="wrap">
         <h2>Mottos</h2>
@@ -177,10 +188,29 @@
         </section>
       </div>
     </section>
+    <div id="trails" class="prints">
+      <a href="assets/prints/meadow.webp" aria-haspopup="dialog">
+        <img src="assets/prints/meadow-small.webp" width="1672" height="941" loading="lazy" decoding="async" alt="Tribe Run Club · 4 / 6">
+      </a>
+      <a href="assets/prints/pines.webp" aria-haspopup="dialog">
+        <img src="assets/prints/pines-small.webp" width="1448" height="1086" loading="lazy" decoding="async" alt="Tribe Run Club · 5 / 6">
+      </a>
+      <a href="assets/prints/ridgeline.webp" aria-haspopup="dialog">
+        <img src="assets/prints/ridgeline-small.webp" width="1672" height="941" loading="lazy" decoding="async" alt="Tribe Run Club · 6 / 6">
+      </a>
+    </div>
   </main>
   <footer>
     <a href="#top"><img src="assets/tribe.webp" alt="Tribe Run Club" width="1254" height="1254" loading="lazy"></a>
     <a class="up" href="#top" aria-label="Tribe Run Club"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </footer>
+  <dialog id="viewer" aria-label="Tribe Run Club">
+    <button class="dismiss" type="button" aria-label="Close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+    <button class="previous" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></button>
+    <img alt="">
+    <button class="next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></button>
+    <output aria-live="polite"></output>
+  </dialog>
+  <script src="prints.js"></script>
 </body>
 </html>

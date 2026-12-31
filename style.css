@@ -145,3 +145,72 @@ footer > a:first-child { mix-blend-mode: darken; mask-image: radial-gradient(ell
   html { scroll-behavior: auto }
   *, *::before, *::after { transition: none !important }
 }
+
+/* Match each column to the proportions of its print. */
+.prints {
+  display: grid;
+  grid-template-columns: 9fr 16fr 9fr;
+  gap: clamp(4px, .45vw, 10px);
+}
+#trails { grid-template-columns: 4fr 3fr 4fr }
+.prints a { display: block; min-width: 0; overflow: hidden; cursor: zoom-in; background: #efbb80 }
+.prints a:focus-visible { outline-offset: -6px; outline-color: var(--paper) }
+.prints img { display: block; width: 100%; height: 100%; object-fit: cover }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .prints img { transition: transform .55s cubic-bezier(.2,.7,.3,1) }
+  .prints a:hover img { transform: scale(1.04) }
+}
+html:has(#viewer[open]) { overflow: hidden }
+#viewer {
+  position: fixed;
+  inset: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  height: 100dvh;
+  max-height: none;
+  background: transparent;
+  color: var(--paper);
+}
+#viewer::backdrop { background: rgba(28,14,7,.97) }
+#viewer[open] { display: grid; grid-template: minmax(0,1fr) / minmax(0,1fr); place-items: center }
+#viewer img {
+  width: auto;
+  height: auto;
+  max-width: calc(100% - 164px);
+  max-height: calc(100dvh - 114px);
+  touch-action: pinch-zoom pan-y;
+}
+#viewer button {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  position: absolute;
+  background: transparent;
+  border: 1px solid #fff1dc70;
+  color: inherit;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+#viewer button:hover, #viewer button:focus-visible { background: var(--paper); color: var(--ink) }
+#viewer svg { width: 23px; height: 23px; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; fill: none }
+#viewer .dismiss { right: 16px; top: 16px }
+.previous { left: 16px }
+.next { right: 16px }
+.previous svg { transform: rotate(90deg) }
+.next svg { transform: rotate(-90deg) }
+#viewer output { position: absolute; bottom: 16px; font-size: 15px; font-weight: 750; letter-spacing: .1em }
+@media (max-width: 700px) {
+  .prints, #trails { grid-template-columns: 1fr 1fr }
+  #prints a:nth-child(2) { grid-area: 1 / 1 / 2 / 3 }
+  #trails a:last-child { grid-column: 1 / -1 }
+  #trails a:first-child img { aspect-ratio: 4/3; object-position: 40% center }
+  #viewer img { max-width: 100%; max-height: calc(100dvh - 160px) }
+  .previous, .next { bottom: max(16px,env(safe-area-inset-bottom)) }
+  #viewer output { bottom: calc(max(16px,env(safe-area-inset-bottom)) + 12px) }
+}
