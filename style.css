@@ -82,7 +82,22 @@ h1 text + text { fill: var(--rust) }
 }
 .cta svg, .up svg { transition: transform .2s }
 .cta:hover, .up:hover { background: #a83909 }
-.cta:hover svg { transform: translateY(3px) }
+.hero .cta:hover svg { transform: translateY(3px) }
+.dates-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 22px }
+.run-hours { margin-top: .55em; color: #a83a09; font-size: clamp(17px,1.35vw,26px); font-weight: 800 }
+.subscribe.cta {
+  margin: 0;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 1em 1.35em;
+  gap: .7em;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: clamp(15px, 1.14vw, 21px);
+}
+@media (max-width: 740px) {
+  .dates-heading { align-items: flex-start; flex-direction: column }
+}
 .description, #dates { padding-block: clamp(66px,6.2vw,124px) }
 .description { display: grid; grid-template-columns: 45% 47%; gap: 8% }
 h2 { font: 400 clamp(52px,5vw,96px)/1.12 Anton, Impact, sans-serif; letter-spacing: .004em; padding-block: .05em }
