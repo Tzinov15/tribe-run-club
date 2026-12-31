@@ -114,16 +114,15 @@ h1 text + text { fill: var(--rust) }
 h2 { font: 400 clamp(52px,5vw,96px)/1.12 Anton, Impact, sans-serif; letter-spacing: .004em; padding-block: .05em }
 :is(.description,.steps,.letter) h2::after { content: ""; display: block; width: 1.18em; height: .084em; margin-top: .36em; background: var(--rust); transform: rotate(-1.7deg); clip-path: polygon(0 20%,94% 0,100% 65%,2% 100%) }
 p { font-size: clamp(18px,1.52vw,28px); margin-top: 1.18em; letter-spacing: -.015em; line-height: 1.58 }
+.tagline { display: block; font-weight: 850; margin-bottom: .6em; text-wrap: balance }
+.story strong { font-weight: 850 }
 ul { list-style: none; padding: 0; align-self: center }
 li { display: flex; align-items: center; gap: 1.15em; padding: .97em 0; font-size: clamp(16px,1.24vw,23px); font-weight: 650; line-height: 1.42 }
 li + li { border-top: 1px solid var(--line) }
 li:first-child { padding-top: .15em }
 li:last-child { padding-bottom: 0 }
 li svg { width: 2em; height: 2em; color: var(--rust); stroke-width: 2.25 }
-#mottos { padding-block: clamp(48px,5.5vw,110px); background: var(--ink); color: var(--paper); text-align: center }
-#mottos h2 { color: #ff9149; font: 800 clamp(14px,1.1vw,20px)/1 "DM Sans",sans-serif; letter-spacing: .19em }
-.quotes { display: flex; align-items: center; justify-content: center; gap: 2.5vw; margin-top: 26px; font: italic clamp(22px,2.35vw,44px)/1.2 Georgia,serif; letter-spacing: -.02em }
-.quotes span { color: #dc7333; font-style: normal }
+
 .months { display: grid; grid-template-columns: repeat(4,1fr); gap: 46px 4.4%; margin-top: clamp(42px,4vw,80px) }
 h3 { font-size: clamp(17px,1.35vw,26px); font-weight: 900; letter-spacing: .05em; padding-bottom: .4em; border-bottom: 2px solid }
 .months a { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); font-size: clamp(16px,1.28vw,22px); font-variant-numeric: tabular-nums; padding: .62em 0; min-height: 46px }
@@ -138,15 +137,15 @@ footer > a:first-child { padding-block: clamp(30px, 3vw, 60px) }
   .hero .wrap { height: 47vw; padding-bottom: 6vw }
   .lockup { width: 32vw }
   .description { grid-template-columns: 44% 50%; gap: 6% }
+  .tagline { font-size: min(1em,1.97vw) }
   .months { grid-template-columns: repeat(3,1fr) }
 }
 @media (max-width: 740px) {
   :root { --header: 66px }
   .brand { font-size: 19px; gap: 9px }
   .description { display: block; padding-block: 48px }
+  .tagline { font-size: min(1em,4.45vw) }
   ul { margin-top: 32px }
-  .quotes { flex-direction: column; gap: 16px; font-size: clamp(21px,5.7vw,30px) }
-  .quotes span { position: absolute; clip-path: inset(100%) }
   .months { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px 6% }
   #dates, #cold-plunge, .steps, .letter { padding-block: 44px }
   h2 { font-size: clamp(37px,9.9vw,54px) }
@@ -264,7 +263,7 @@ html:has(#viewer[open]) { overflow: hidden }
 .steps li strong { font-weight: 900 }
 .steps li a { color: #a83a09; font-weight: 750; text-decoration: underline; text-underline-offset: 3px }
 .steps p { margin: .8em 0 0; font: 700 clamp(36px,3.4vw,57px)/1 Caveat, cursive; color: #a83a09 }
-#cold-plunge .months { grid-template-columns: repeat(3,1fr) }
+
 @media (prefers-reduced-motion: no-preference) {
   .prints img { transform: translateY(var(--drift, 0px)) scale(1.075) }
 }
@@ -296,7 +295,6 @@ html:has(#viewer[open]) { overflow: hidden }
 @media (max-width: 740px) {
   .steps { display: block }
   .steps h2 { font-size: clamp(38px,10vw,54px); margin-bottom: 32px }
-  #cold-plunge .months { grid-template-columns: repeat(2,minmax(0,1fr)) }
   .steps li { display: block }
   .steps li span { display: block; margin-bottom: .28em; font-size: 1.6em }
   .steps li a { display: inline-block }
@@ -306,7 +304,6 @@ html:has(#viewer[open]) { overflow: hidden }
   .prints img { transform: translateY(var(--drift, 0px)) scale(1.15) }
   .prints a { min-height: 0 }
   .months a { min-height: 48px }
-  .quotes { gap: 20px }
 }
 @media (max-width: 410px) {
   .brand { gap: 7px; font-size: 17px }
@@ -318,7 +315,7 @@ html:has(#viewer[open]) { overflow: hidden }
   .months a { font-size: 14px }
 }
 @media (max-width: 315px) {
-  .months, #cold-plunge .months { grid-template-columns: 1fr }
+  .months { grid-template-columns: 1fr }
 }
 @media (prefers-reduced-motion: reduce) {
   .prints img { transform: none }
