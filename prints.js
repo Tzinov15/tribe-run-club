@@ -1,15 +1,55 @@
 (() => {
   const viewer = document.querySelector('#viewer');
+  const control = document.querySelector('header .art-switch');
+  const viewerControl = control.cloneNode(true);
+  if (viewer.showModal) viewer.append(viewerControl);
+  const buttons = [control, viewerControl];
+  const root = document.documentElement;
+
+  function setPhotos(on) {
+    root.classList.toggle('photos', on);
+    for (const button of buttons) button.setAttribute('aria-checked', String(on));
+  }
+  for (const button of buttons) {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const on = !root.classList.contains('photos');
+      setPhotos(on);
+      try { localStorage.setItem('tribe-photos', String(on)); } catch {}
+    });
+  }
+  try { setPhotos(localStorage.getItem('tribe-photos') === 'true'); } catch {}
+
+  for (const layer of document.querySelectorAll('main .photo-layer')) {
+    const photo = layer.matches('img') ? layer : layer.querySelector('img');
+    const reveal = () => layer.classList.add('ready');
+    if (photo.complete && photo.naturalWidth) reveal();
+    else photo.addEventListener('load', reveal, {once: true});
+  }
+
   if (!viewer.showModal) return;
 
   const prints = [...document.querySelectorAll('.prints a')];
-  const image = viewer.querySelector('img');
+  const stage = viewer.querySelector('.stage');
+  const image = stage.querySelector('img');
+  const photo = stage.querySelector('.photo-layer');
+  photo.addEventListener('error', () => photo.classList.remove('ready'));
   const count = viewer.querySelector('output');
   let current = 0;
   function show(index) {
     current = (index + prints.length) % prints.length;
     const link = prints[current];
-    image.alt = link.querySelector('img').alt;
+    const print = link.querySelector('img');
+    stage.style.setProperty('--width', print.getAttribute('width') + 'px');
+    stage.style.setProperty('--ratio', print.getAttribute('width') / print.getAttribute('height'));
+    image.alt = print.alt;
+    const original = link.href.replace('/prints/', '/photos/');
+    if (photo.src !== original) {
+      // Keep the matching preview visible while the larger file loads.
+      photo.style.background = 'center / cover url("' + link.querySelector('.photo-layer').src + '")';
+      photo.classList.add('ready');
+      photo.src = original;
+    }
     image.src = link.href;
     count.value = (current + 1) + ' / ' + prints.length;
   }
@@ -34,11 +74,11 @@
   });
 
   let start;
-  image.addEventListener('touchstart', event => {
+  stage.addEventListener('touchstart', event => {
     start = event.touches.length === 1 ? event.touches[0] : null;
   }, {passive: true});
-  image.addEventListener('touchcancel', () => { start = null; });
-  image.addEventListener('touchend', event => {
+  stage.addEventListener('touchcancel', () => { start = null; });
+  stage.addEventListener('touchend', event => {
     if (!start) return;
     const dx = event.changedTouches[0].clientX - start.clientX;
     const dy = event.changedTouches[0].clientY - start.clientY;

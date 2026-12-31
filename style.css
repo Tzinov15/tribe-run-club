@@ -10,11 +10,6 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "Patrick Hand";
-  src: url("assets/patrick-hand.woff2") format("woff2");
-  font-display: swap;
-}
-@font-face {
   font-family: Caveat;
   src: url("assets/caveat.woff2") format("woff2");
   font-weight: 400 700;
@@ -69,7 +64,7 @@ nav a[aria-current] { color: #a83a09 }
 .brand, nav, .cta, h2, h3 { text-transform: uppercase }
 .brand { gap: 14px; font: 400 clamp(22px,1.85vw,34px)/1 Anton, Impact, sans-serif; letter-spacing: .055em }
 .brand img { height: 1.9em; width: auto; margin-inline: -.12em }
-nav { gap: clamp(16px,1.72vw,32px); font-size: clamp(12px,.87vw,16px); font-weight: 850; letter-spacing: .055em }
+nav { gap: clamp(14px,1.45vw,28px); font-size: clamp(12px,.87vw,16px); font-weight: 850; letter-spacing: .055em }
 nav a { gap: .65em; min-height: 44px; transition: color .18s }
 nav svg { color: var(--rust) }
 nav a:hover { color: #a83a09 }
@@ -166,8 +161,6 @@ footer > a:first-child { padding-block: clamp(30px, 3vw, 60px) }
   .hero::before { content:""; position: absolute; inset: 0; z-index: -2; background: url("assets/paper.webp") repeat }
 }
 @media (max-width: 370px) {
-  .brand { font-size: 16px }
-  .quick-date { font-size: 10px }
   .months a { font-size: 14px }
   .hero .cta { font-size: 11px }
 }
@@ -186,11 +179,11 @@ footer > a:first-child { padding-block: clamp(30px, 3vw, 60px) }
 #trails { grid-template-columns: 27fr 64fr 48fr }
 #canyon { grid-template-columns: 32fr 32fr 15fr }
 #ridges { grid-template-columns: 81fr 192fr 256fr }
-.prints a { display: block; min-width: 0; overflow: hidden; cursor: zoom-in; background: #efbb80 }
+.prints a { position: relative; display: block; min-width: 0; overflow: hidden; cursor: zoom-in; background: #efbb80 }
 .prints a:focus-visible { outline-offset: -6px; outline-color: var(--paper) }
 .prints img { display: block; width: 100%; height: 100%; object-fit: cover }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .prints img { transition: scale .55s cubic-bezier(.2,.7,.3,1) }
+  .prints img { transition: scale .55s cubic-bezier(.2,.7,.3,1), opacity .65s ease-in-out }
   .prints a:hover img { scale: 1.04 }
 }
 html:has(#viewer[open]) { overflow: hidden }
@@ -210,14 +203,15 @@ html:has(#viewer[open]) { overflow: hidden }
 }
 #viewer::backdrop { background: rgba(28,14,7,.97) }
 #viewer[open] { display: grid; grid-template: minmax(0,1fr) / minmax(0,1fr); place-items: center }
-#viewer img {
-  width: auto;
-  height: auto;
-  max-width: calc(100% - 164px);
-  max-height: calc(100dvh - 114px);
+#viewer .stage {
+  position: relative;
+  width: min(var(--width), calc(100% - 164px), calc((100dvh - 114px) * var(--ratio)));
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
   touch-action: pinch-zoom pan-y;
 }
-#viewer button {
+#viewer .stage img { display: block; width: 100%; height: 100%; object-fit: cover }
+#viewer button:not(.art-switch) {
   appearance: none;
   display: grid;
   place-items: center;
@@ -230,8 +224,8 @@ html:has(#viewer[open]) { overflow: hidden }
   border-radius: 50%;
   cursor: pointer;
 }
-#viewer button:hover, #viewer button:focus-visible { background: var(--paper); color: var(--ink) }
-#viewer svg { width: 23px; height: 23px; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; fill: none }
+#viewer button:not(.art-switch):is(:hover,:focus-visible) { background: var(--paper); color: var(--ink) }
+#viewer button:not(.art-switch) svg { width: 23px; height: 23px; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; fill: none }
 #viewer .dismiss { right: 16px; top: 16px }
 .previous { left: 16px }
 .next { right: 16px }
@@ -244,29 +238,23 @@ html:has(#viewer[open]) { overflow: hidden }
   #trails a:first-child, #ridges a:first-child { grid-row: 1 / 3 }
   #canyon { grid-template-columns: 54fr 46fr; grid-template-rows: repeat(2,38vw) }
   #canyon a:last-child { grid-area: 1 / 2 / 3 / 3 }
-  #viewer img { max-width: 100%; max-height: calc(100dvh - 160px) }
+  #viewer .stage { width: min(100%, calc((100dvh - 160px) * var(--ratio))) }
   .previous, .next { bottom: max(16px,env(safe-area-inset-bottom)) }
   #viewer output { bottom: calc(max(16px,env(safe-area-inset-bottom)) + 12px) }
 }
 
 .letter { display: grid; grid-template-columns: 50% 44%; gap: 6%; align-items: center }
 .story-print { grid-template-columns: minmax(0, 1fr); aspect-ratio: 3 / 4; width: 100% }
-.letter h2 {
-  text-align: left;
-  text-transform: none;
-  font: 700 clamp(42px,4.8vw,82px)/1.06 Caveat, cursive;
-}
-.letter h2::after { width: 2.4em; margin: .2em 0 .42em; height: .065em }
 .letter p {
-  font: 400 clamp(20px,1.62vw,29px)/1.36 "Patrick Hand", cursive;
-  letter-spacing: 0;
-  margin-top: .72em;
+  font-size: clamp(17px,1.3vw,23px);
+  line-height: 1.54;
+  margin-top: 1em;
+  text-wrap: pretty;
 }
 .letter p:last-child { color: #9e350e }
 @media (max-width: 960px) {
   .letter { display: block; max-width: 720px }
-  .letter h2 { font-size: clamp(42px,7.8vw,60px) }
-  .letter p { font-size: clamp(22px,3.2vw,25px) }
+  .letter p { font-size: clamp(17px,2.6vw,20px) }
   .story-print { margin: 32px auto 0; max-width: 500px }
 }
 .steps { display: grid; grid-template-columns: 35% 1fr; gap: 6% }
@@ -321,21 +309,106 @@ html:has(#viewer[open]) { overflow: hidden }
   .quotes { gap: 20px }
 }
 @media (max-width: 410px) {
-  .quick-date { font-size: 10px }
   .brand { gap: 7px; font-size: 17px }
   .months a { font-size: 15px }
   .months h3 { font-size: 15px }
 }
 @media (max-width: 365px) {
-  .quick-date svg { display: none }
-  .quick-date { font-size: 9px }
   .menu-button { margin-left: 0 }
   .months a { font-size: 14px }
 }
 @media (max-width: 315px) {
-  .quick-date { display: none }
   .months, #cold-plunge .months { grid-template-columns: 1fr }
 }
 @media (prefers-reduced-motion: reduce) {
   .prints img { transform: none }
+}
+
+/* Both layers share the same frame, zoom, and parallax offset. */
+.photo-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .65s ease-in-out;
+}
+html.photos .photo-layer.ready { opacity: 1 }
+.cover-photo { z-index: -1; background: #ffe8ca url("assets/paper.webp"); overflow: hidden }
+.cover-photo img {
+  position: absolute;
+  left: 30%;
+  width: 78%;
+  top: 0;
+  height: 110%;
+  object-fit: cover;
+  mask-image: linear-gradient(to right, transparent 5%, #000 29%);
+}
+@media (max-width: 650px) {
+  .cover-photo img {
+    inset: auto -10% 0 auto;
+    width: 120%;
+    height: auto;
+    mask-image: linear-gradient(transparent,black 19%);
+  }
+}
+.art-switch {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: 44px;
+  width: 90px;
+  padding: 0;
+  color: var(--ink);
+  background: #f8e3c7;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.art-switch[hidden] { display: none }
+.art-switch::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 3px;
+  width: 38px;
+  height: 36px;
+  border-radius: 22px;
+  background: var(--ink);
+  transition: transform .3s ease, background .3s ease;
+}
+.art-switch[aria-checked="true"]::before { transform: translateX(44px); background: #ac410d }
+.art-switch svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.85;
+  transition: color .25s;
+}
+.art-switch[aria-checked="false"] svg:first-child,
+.art-switch[aria-checked="true"] svg:last-child { color: var(--paper) }
+.art-switch:focus-visible { outline: 3px solid var(--rust); outline-offset: 3px }
+#viewer .art-switch { position: absolute; left: 16px; top: 16px; z-index: 1 }
+#viewer .dismiss { z-index: 1 }
+@media (max-width: 1100px) {
+  header .art-switch { margin-left: 20px }
+  .menu-button { order: 2 }
+}
+@media (max-width: 540px) {
+  .quick-date { display: none }
+  header .art-switch { margin-left: auto }
+  .menu-button { margin-left: 10px }
+}
+@media (max-width: 340px) {
+  .menu-button { margin-left: 1px }
+}
+@media (min-width: 1101px) and (max-width: 1250px) {
+  .bar { width: 94% }
+  nav { gap: 14px; letter-spacing: .03em }
 }
