@@ -209,6 +209,20 @@ footer > a:first-child { padding-block: clamp(30px, 3vw, 60px) }
 .steps li span { flex: 0 0 3.3em; font: 700 1.44em/1 Caveat, cursive; color: #a83a09; white-space: nowrap }
 .steps li strong { font-weight: 900 }
 .steps li a { color: #a83a09; font-weight: 750; text-decoration: underline; text-underline-offset: 3px }
+.store-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: .8em }
+.steps .store-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  min-height: 44px;
+  padding: .45em .8em;
+  font-size: .88em;
+  text-decoration: none;
+  border: 1px solid;
+  border-radius: 4px;
+}
+.store-links svg { width: 1em; height: 1em; stroke: currentColor; transform: rotate(-135deg) }
+.steps .store-links a:hover { background: #cc4c1210; color: #863108 }
 .steps p { margin: .8em 0 0; font: 700 clamp(36px,3.4vw,57px)/1 Caveat, cursive; color: #a83a09 }
 
 @media (prefers-reduced-motion: no-preference) {
