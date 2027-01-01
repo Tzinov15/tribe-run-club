@@ -126,8 +126,47 @@ li svg { width: 2em; height: 2em; color: var(--rust); stroke-width: 2.25 }
 #weekly-calls { border-top: 1px solid var(--line) }
 .months { display: grid; grid-template-columns: repeat(4,1fr); gap: 46px 4.4%; margin-top: clamp(42px,4vw,80px) }
 h3 { font-size: clamp(17px,1.35vw,26px); font-weight: 900; letter-spacing: .05em; padding-bottom: .4em; border-bottom: 2px solid }
-.months a { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); font-size: clamp(16px,1.28vw,22px); font-variant-numeric: tabular-nums; padding: .62em 0; min-height: 46px }
+.months a, .event { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); font-size: clamp(16px,1.28vw,22px); font-variant-numeric: tabular-nums; padding: .62em 0; min-height: 46px }
 .months svg { width: 1.14em; height: 1.14em; color: #b54711 }
+.event { padding: 0 }
+.event label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, .65vw, 12px);
+  min-height: 48px;
+  cursor: pointer;
+}
+.event input {
+  appearance: none;
+  margin: 0;
+  width: 1.18em;
+  height: 1.18em;
+  border: 1.5px solid #9a603d;
+  border-radius: 4px;
+  font: inherit;
+  cursor: pointer;
+}
+.event input:focus-visible { outline: 3px solid var(--rust); outline-offset: 3px }
+.event input:checked {
+  background: #a83a09 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m4 10 4 4 8-8' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain;
+  border-color: #a83a09;
+}
+.event input:checked + time { color: #934016; text-decoration: line-through }
+.event a { justify-content: center; width: 44px; padding: 0; border: 0; margin-right: -9px }
+.event a:focus-visible { outline-offset: -3px }
+.completion {
+  display: flex;
+  align-items: center;
+  gap: .4em;
+  font-size: clamp(16px,1.2vw,22px);
+  font-variant-numeric: tabular-nums;
+  color: #a83a09;
+  font-weight: 800;
+  margin-top: .6em;
+}
+.completion::before { content: "✓" }
+@media (forced-colors: active) { .event input { appearance: auto } }
 .months a:hover { background: #cc4c1210; color: #9a3306 }
 footer { display: flex; align-items: center; justify-content: center; border-top: 1px solid var(--line); position: relative }
 footer img { display: block; width: min(58vw, clamp(196px,17vw,320px)); height: auto }
@@ -161,7 +200,7 @@ footer > a:first-child { padding-block: clamp(30px, 3vw, 60px) }
   .hero::before { content:""; position: absolute; inset: 0; z-index: -2; background: url("assets/paper.webp") repeat }
 }
 @media (max-width: 370px) {
-  .months a { font-size: 14px }
+  .months a, .event { font-size: 14px }
   .hero .cta { font-size: 11px }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -221,7 +260,7 @@ footer > a:first-child { padding-block: clamp(30px, 3vw, 60px) }
   border: 1px solid;
   border-radius: 4px;
 }
-.store-links svg { width: 1em; height: 1em; stroke: currentColor; transform: rotate(-135deg) }
+.store-links svg { width: 1.25em; height: 1.25em; stroke: none; fill: currentColor }
 .steps .store-links a:hover { background: #cc4c1210; color: #863108 }
 .steps p { margin: .8em 0 0; font: 700 clamp(36px,3.4vw,57px)/1 Caveat, cursive; color: #a83a09 }
 
@@ -268,14 +307,14 @@ footer > a:first-child { padding-block: clamp(30px, 3vw, 60px) }
 }
 @media (max-width: 410px) {
   .brand { gap: 7px; font-size: 17px }
-  .months a { font-size: 15px }
+  .months a, .event { font-size: 15px }
   .months h3 { font-size: 15px }
 }
 @media (max-width: 365px) {
   .menu-button { margin-left: 0 }
-  .months a { font-size: 14px }
+  .months a, .event { font-size: 14px }
 }
-@media (max-width: 315px) {
+@media (max-width: 340px) {
   .months { grid-template-columns: 1fr }
 }
 @media (prefers-reduced-motion: reduce) {
